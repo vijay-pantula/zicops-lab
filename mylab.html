@@ -1,0 +1,515 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zicops Lab Access</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a futuristic feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e0e0e0;
+        }
+
+        .font-digital {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cyan-text {
+            color: #00ffff;
+        }
+
+        .cyan-border {
+            border-color: #00ffff;
+        }
+
+        .cyan-border-dim {
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .progress-bar {
+            background-color: rgba(0, 255, 255, 0.2);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+        }
+
+        .progress-bar-inner {
+            background-color: #00ffff;
+            transition: width 0.5s ease-out;
+        }
+
+        .maze-cell.wall {
+            background: repeating-linear-gradient(45deg, rgba(0, 255, 255, 0.05), rgba(0, 255, 255, 0.05) 10px, rgba(0, 255, 255, 0.08) 10px, rgba(0, 255, 255, 0.08) 20px);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            border-radius: 0.25rem;
+        }
+
+        .maze-block {
+            border: 4px solid #00ffff;
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.8), inset 0 0 8px rgba(0, 255, 255, 0.5);
+            border-radius: 0.5rem;
+            background-color: #0c1014;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .maze-block.selected {
+            border-color: #f7ff00;
+            box-shadow: 0 0 20px #f7ff00, inset 0 0 12px #f7ff00;
+        }
+
+        .maze-block:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes rotate-fade-out {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .animate-login-content {
+            animation: rotate-fade-out 1s forwards ease-in-out;
+        }
+
+        #left-section,
+        #right-section {
+            transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen overflow-hidden">
+
+    <div id="app-container" class="w-full max-w-7xl aspect-[16/9] relative bg-black overflow-hidden border-2 cyan-border-dim rounded-lg">
+
+        <!-- ======================================================= -->
+        <!-- CONTAINER 1: LOGIN SCREEN                             -->
+        <!-- ======================================================= -->
+        <div id="login-screen-container" class="w-full h-full absolute inset-0 flex">
+            <div id="left-section" class="w-1/2 h-full bg-black relative"></div>
+            <div id="right-section" class="w-1/2 h-full bg-black relative"></div>
+            <div class="absolute top-0 left-1/2 w-0.5 h-full bg-cyan-500/30"></div>
+            <div class="absolute inset-0 flex justify-between p-6 pointer-events-none">
+                <div class="w-1/4 h-full flex flex-col justify-between pointer-events-auto">
+                    <div>
+                        <h3 class="text-xl cyan-text font-bold">JAVA</h3>
+                        <p class="text-xs text-gray-400 mb-6">This course is provisioned by Zicops Labs</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4"><svg class="w-8 h-8 cyan-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                                </svg>
+                                <div>
+                                    <p class="text-gray-400 text-sm">EXERCISE</p>
+                                    <p class="text-xl font-bold">9 <span class="text-base font-normal text-gray-400">completed out of 84</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4"><svg class="w-8 h-8 cyan-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                </svg>
+                                <div>
+                                    <p class="text-gray-400 text-sm">PROJECTS</p>
+                                    <p class="text-xl font-bold">2 <span class="text-base font-normal text-gray-400">completed out of 84</span></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4"><svg class="w-8 h-8 cyan-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="text-gray-400 text-sm">TIME SPENT</p>
+                                    <p class="text-xl font-bold">5 <span class="text-base font-normal text-gray-400">completed out of 84</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/4 h-full flex flex-col justify-between items-end pointer-events-auto">
+                    <button class="w-8 h-8 rounded-full border-2 cyan-border-dim flex items-center justify-center text-gray-400 hover:bg-cyan-500/20 hover:text-white transition">X</button>
+                    <div class="text-right">
+                        <div id="progress-bars-container" class="space-y-2 mb-4"></div>
+                        <p id="timer-display-login" class="text-4xl font-digital cyan-text">50:00</p>
+                        <p class="text-gray-400">out of 50 Min</p>
+                    </div>
+                </div>
+            </div>
+            <div id="login-overlay" class="absolute inset-0 flex items-center justify-center transition-opacity duration-1000">
+                <div class="w-80 h-80 relative">
+                    <div class="absolute inset-0 rounded-full border-2 cyan-border bg-gray-900/80 backdrop-blur-sm"></div>
+                    <div id="login-content" class="absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-300">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-1.026.977-2.206.977-3.454a5.002 5.002 0 00-4.476-4.972M5.5 12.5a.5.5 0 11-1 0 .5.5 0 011 0zM18.5 12.5a.5.5 0 11-1 0 .5.5 0 011 0zM12 4.5a.5.5 0 11-1 0 .5.5 0 011 0z"></path>
+                        </svg>
+                        <p class="text-gray-400 mb-3 text-sm">Enter Your Zicops Password</p>
+                        <form id="login-form" class="w-3/4">
+                            <input type="password" id="password-input" class="w-full bg-gray-800/70 border-2 cyan-border-dim rounded-lg px-4 py-2 text-center text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 transition mb-3" required>
+                            <button type="submit" class="w-full bg-cyan-500 text-black font-bold py-2 rounded-lg transition-all duration-300 btn-primary">Enter Lab</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="message-area" class="absolute bottom-[20%] h-10 text-center">
+                    <p id="error-message" class="text-red-400 font-semibold hidden px-4 py-2 bg-black/50 rounded-md"></p>
+                    <p id="info-message" class="text-yellow-400 font-digital px-4 py-2 bg-black/50 rounded-md"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- CONTAINER 2: LAB SELECTION SCREEN                     -->
+        <!-- ======================================================= -->
+        <div id="lab-selection-screen" class="w-full h-full absolute inset-0 flex bg-black p-6 hidden opacity-0 transition-opacity duration-500">
+            <!-- Left Control Panel -->
+            <div class="w-1/4 flex flex-col pr-6">
+                <div><select class="w-full bg-black border-2 cyan-border-dim rounded-lg px-4 py-3 text-white focus:outline-none">
+                        <option>Programming</option>
+                    </select></div>
+                <div class="flex-grow flex flex-col items-center justify-center">
+                    <div class="space-y-4">
+                        <div id="arrow-keys" class="w-32 h-32 grid grid-cols-3 grid-rows-2 gap-1">
+                            <button data-dir="up" class="col-start-2 row-start-1 flex items-center justify-center border-2 border-gray-600 text-gray-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                                </svg></button>
+                            <button data-dir="left" class="col-start-1 row-start-2 flex items-center justify-center border-2 border-gray-600 text-gray-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                </svg></button>
+                            <button data-dir="down" class="col-start-2 row-start-2 flex items-center justify-center border-2 border-gray-600 text-gray-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg></button>
+                            <button data-dir="right" class="col-start-3 row-start-2 flex items-center justify-center border-2 border-gray-600 text-gray-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg></button>
+                        </div>
+                        <button id="enter-labs-btn" class="w-full text-center">
+                            <div class="w-full bg-gray-800/70 border-2 border-gray-600 rounded-lg py-3 text-gray-400 flex flex-col items-center justify-center text-sm">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10l-4 4 4 4m6-8l4 4-4 4"></path>
+                                </svg>
+                            </div>
+                            <p class="mt-2 text-gray-400">Enter Labs</p>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center mb-4">
+                    <p id="timer-display-labs" class="text-2xl font-bold text-white"></p>
+                </div>
+
+                <button id="exit-button" class="mt-2 bg-red-600 text-white font-bold py-2 px-6 rounded-lg">Exit Lab</button>
+            </div>
+            <!-- Right Lab Grid -->
+            <div class="w-3/4 pl-6">
+                <div id="maze-grid" class="grid grid-cols-7 grid-rows-5 gap-4 h-full p-4 relative">
+                    <!-- Maze content will be generated by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CONFIGURATION ---
+            const CORRECT_PASSWORD = 'password123';
+            const TOTAL_TIME_SECONDS = 3000; // 50 minutes
+
+            // --- STATE MANAGEMENT ---
+            let timerInterval = null;
+            let remainingTime = sessionStorage.getItem('remainingTime') ? parseInt(sessionStorage.getItem('remainingTime'), 10) : TOTAL_TIME_SECONDS;
+            let isTimeUp = remainingTime <= 0;
+            let playerPosition = {
+                x: 0,
+                y: 0
+            };
+            let selectedLab = null;
+
+            // --- DOM ELEMENT REFERENCES ---
+            const loginScreenContainer = document.getElementById('login-screen-container');
+            const labSelectionScreen = document.getElementById('lab-selection-screen');
+            const loginOverlay = document.getElementById('login-overlay');
+            const loginContent = document.getElementById('login-content');
+            const leftSection = document.getElementById('left-section');
+            const rightSection = document.getElementById('right-section');
+            const loginForm = document.getElementById('login-form');
+            const passwordInput = document.getElementById('password-input');
+            const errorMessage = document.getElementById('error-message');
+            const infoMessage = document.getElementById('info-message');
+            const timerDisplayLogin = document.getElementById('timer-display-login');
+            const timerDisplayLabs = document.getElementById('timer-display-labs');
+            const exitButton = document.getElementById('exit-button');
+            const progressBarsContainer = document.getElementById('progress-bars-container');
+            const mazeGridElement = document.getElementById('maze-grid');
+            const arrowKeysContainer = document.getElementById('arrow-keys');
+            const enterLabsBtn = document.getElementById('enter-labs-btn');
+
+            // --- HELPER FUNCTIONS ---
+            const formatTime = (totalSeconds) => {
+                const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+                const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+                return `${minutes}:${seconds}`;
+            };
+
+            // --- MAZE DATA & LOGIC ---
+            const mazeLayout = [
+                ['R', 'P', 'C', 'P', 'A', 'P', 'T'],
+                ['P', 'W', 'P', 'W', 'P', 'W', 'P'],
+                ['G', 'P', 'W', 'W', 'W', 'P', 'N'],
+                ['P', 'W', 'P', 'W', 'P', 'W', 'P'],
+                ['F', 'P', 'H', 'P', 'Y', 'P', 'X']
+            ];
+            const techData = {
+                'R': {
+                    name: 'React JS',
+                    logo: 'https://www.vectorlogo.zone/logos/reactjs/reactjs-icon.svg',
+                    size: 'h-3/5'
+                },
+                'C': {
+                    name: '',
+                    logo: 'https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg',
+                    size: 'h-full p-2'
+                },
+                'A': {
+                    name: 'Angular',
+                    logo: 'https://www.vectorlogo.zone/logos/angular/angular-icon.svg',
+                    size: 'h-3/5'
+                },
+                'T': {
+                    name: 'Tailwind CSS',
+                    logo: 'https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg',
+                    size: 'h-2/5'
+                },
+                'G': {
+                    name: 'GraphQL',
+                    logo: 'https://www.vectorlogo.zone/logos/graphql/graphql-icon.svg',
+                    size: 'h-3/5'
+                },
+                'N': {
+                    name: 'Node JS',
+                    logo: 'https://www.vectorlogo.zone/logos/nodejs/nodejs-icon.svg',
+                    size: 'h-3/5'
+                },
+                'F': {
+                    name: 'TensorFlow',
+                    logo: 'https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg',
+                    size: 'h-3/5'
+                },
+                'H': {
+                    name: 'HTML 5',
+                    logo: 'https://www.vectorlogo.zone/logos/w3_html5/w3_html5-icon.svg',
+                    size: 'h-3/5'
+                },
+                'Y': {
+                    name: 'Python',
+                    logo: 'https://www.vectorlogo.zone/logos/python/python-icon.svg',
+                    size: 'h-3/5'
+                },
+                'X': {
+                    name: 'PHP',
+                    logo: 'https://www.vectorlogo.zone/logos/php/php-icon.svg',
+                    size: 'h-3/5'
+                },
+            };
+
+            function createMaze() {
+                mazeGridElement.innerHTML = ''; // Clear previous maze
+                mazeLayout.flat().forEach((key) => {
+                    const cell = document.createElement('div');
+                    const tech = techData[key];
+                    if (tech) {
+                        cell.className = 'maze-cell maze-block flex flex-col items-center justify-center p-1';
+                        cell.innerHTML = `<img src="${tech.logo}" class="${tech.size}" onerror="this.style.display='none'"><p class="text-xs mt-1">${tech.name}</p>`;
+                        cell.dataset.lab = tech.name;
+                    } else if (key === 'P') {
+                        cell.className = 'maze-cell path'; // Path cell, visually empty but navigable
+                    } else {
+                        cell.className = 'maze-cell wall';
+                    }
+                    mazeGridElement.appendChild(cell);
+                });
+                const player = document.createElement('div');
+                player.id = 'player';
+                player.className = 'absolute w-4 h-4 bg-yellow-400 rounded-full transform -rotate-90';
+                player.innerHTML = '<div class="w-full h-1/2 bg-black"></div>';
+                mazeGridElement.appendChild(player);
+                updatePlayerPosition();
+            }
+
+            function updatePlayerPosition() {
+                const player = document.getElementById('player');
+                if (player) {
+                    player.style.gridColumnStart = playerPosition.x + 1;
+                    player.style.gridRowStart = playerPosition.y + 1;
+                    player.style.transition = 'all 0.2s linear';
+                }
+            }
+
+            function handleMove(dx, dy) {
+                const newX = playerPosition.x + dx;
+                const newY = playerPosition.y + dy;
+
+                if (newY >= 0 && newY < 5 && newX >= 0 && newX < 7) {
+                    const targetKey = mazeLayout[newY][newX];
+                    if (targetKey !== 'W') {
+                        playerPosition = {
+                            x: newX,
+                            y: newY
+                        };
+                        updatePlayerPosition();
+                    }
+                }
+            }
+
+            function handleLabSelection(e) {
+                const target = e.target.closest('.maze-block');
+                if (!target) return;
+                console.log(`Entering lab by click: ${target.dataset.lab}`);
+                handleExit();
+            }
+
+            function handleEnterLab() {
+                console.log(`Entering lab via button...`);
+                handleExit();
+            }
+
+            function updateProgressBars() {
+                progressBarsContainer.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const timePerBar = TOTAL_TIME_SECONDS / 5;
+                    const barFill = Math.max(0, Math.min(100, ((remainingTime - (4 - i) * timePerBar) / timePerBar) * 100));
+                    progressBarsContainer.innerHTML += `
+                        <div class="w-48 h-6 progress-bar rounded">
+                            <div class="h-full progress-bar-inner rounded" style="width: ${barFill}%"></div>
+                        </div>`;
+                }
+            }
+
+            const startTimer = () => {
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    remainingTime--;
+                    sessionStorage.setItem('remainingTime', remainingTime);
+                    timerDisplayLogin.textContent = formatTime(remainingTime);
+                    if (timerDisplayLabs) timerDisplayLabs.textContent = formatTime(remainingTime);
+                    updateProgressBars();
+
+                    if (remainingTime <= 0) {
+                        isTimeUp = true;
+                        handleExit();
+                    }
+                }, 1000);
+            };
+
+            const playEntryAnimation = () => {
+                loginContent.classList.add('animate-login-content');
+                setTimeout(() => {
+                    loginOverlay.style.opacity = '0';
+                    loginOverlay.classList.add('pointer-events-none');
+                }, 500);
+                leftSection.style.transform = 'translateX(-100%)';
+                rightSection.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    loginScreenContainer.style.display = 'none';
+                    labSelectionScreen.classList.remove('hidden');
+                    labSelectionScreen.style.opacity = '1';
+                }, 1200);
+            };
+
+            const handleLogin = (e) => {
+                e.preventDefault();
+                infoMessage.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                if (isTimeUp) {
+                    errorMessage.textContent = 'Time exhausted. Access restricted.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+                if (passwordInput.value === CORRECT_PASSWORD) {
+                    playEntryAnimation();
+                    startTimer();
+                } else {
+                    errorMessage.textContent = 'Incorrect Password. Access Denied.';
+                    errorMessage.classList.remove('hidden');
+                    passwordInput.value = '';
+                }
+            };
+
+            const handleExit = () => {
+                clearInterval(timerInterval);
+                labSelectionScreen.style.opacity = '0';
+                setTimeout(() => {
+                    labSelectionScreen.classList.add('hidden');
+                    loginScreenContainer.style.display = 'flex';
+                    setTimeout(() => {
+                        leftSection.style.transform = 'translateX(0%)';
+                        rightSection.style.transform = 'translateX(0%)';
+                    }, 50);
+                }, 500);
+                setTimeout(() => {
+                    loginOverlay.style.opacity = '1';
+                    loginOverlay.classList.remove('pointer-events-none');
+                    loginContent.classList.remove('animate-login-content');
+                }, 1000);
+                passwordInput.value = '';
+                updateLoginScreenInfo();
+            };
+
+            const updateLoginScreenInfo = () => {
+                if (isTimeUp) {
+                    errorMessage.textContent = 'Time exhausted. Access restricted.';
+                    errorMessage.classList.remove('hidden');
+                } else if (remainingTime < TOTAL_TIME_SECONDS) {
+                    infoMessage.textContent = `You have ${formatTime(remainingTime)} remaining.`;
+                    infoMessage.classList.remove('hidden');
+                }
+            };
+
+            // --- INITIALIZATION & EVENT LISTENERS ---
+            createMaze();
+            updateProgressBars();
+            updateLoginScreenInfo();
+            timerDisplayLogin.textContent = formatTime(remainingTime);
+            if (timerDisplayLabs) timerDisplayLabs.textContent = formatTime(remainingTime);
+
+
+            loginForm.addEventListener('submit', handleLogin);
+            exitButton.addEventListener('click', handleExit);
+            mazeGridElement.addEventListener('click', handleLabSelection);
+            enterLabsBtn.addEventListener('click', handleEnterLab);
+            arrowKeysContainer.addEventListener('click', (e) => {
+                const dir = e.target.closest('button')?.dataset.dir;
+                if (dir === 'up') handleMove(0, -1);
+                if (dir === 'down') handleMove(0, 1);
+                if (dir === 'left') handleMove(-1, 0);
+                if (dir === 'right') handleMove(1, 0);
+            });
+            window.addEventListener('keydown', (e) => {
+                if (labSelectionScreen.classList.contains('hidden')) return;
+                if (e.key === 'ArrowUp') handleMove(0, -1);
+                if (e.key === 'ArrowDown') handleMove(0, 1);
+                if (e.key === 'ArrowLeft') handleMove(-1, 0);
+                if (e.key === 'ArrowRight') handleMove(1, 0);
+                if (e.key === 'Enter') {
+                    const currentKey = mazeLayout[playerPosition.y][playerPosition.x];
+                    if (techData[currentKey]) {
+                        console.log(`Entering lab: ${techData[currentKey].name}`);
+                        handleExit();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
